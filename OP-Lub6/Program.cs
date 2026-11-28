@@ -76,7 +76,7 @@ namespace OP_Lub6
             Random rnd = new Random();
             for (int i = 0; i < arrlen; i++)
             {
-                mass[i] = rnd.Next(-100, 100);
+                mass[i] = rnd.Next(-1000, 1000);
             }
             return mass;
         }
