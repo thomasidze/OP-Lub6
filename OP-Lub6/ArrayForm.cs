@@ -226,6 +226,42 @@ namespace OP_Lub6
                 }
                 dataGridView1.ClearSelection();
             }
+            foreach (DataGridViewRow row in dataGridView2.Rows)
+            {
+                {
+                    if (row.Cells[0].Value is int value)
+                    {
+                        if (value == MaxValue)
+                        {
+                            row.Cells[0].Style.BackColor = Color.Red;
+                        }
+                        else if (value == MinValue)
+                        {
+                            row.Cells[0].Style.BackColor = Color.Green;
+                        }
+                    }
+
+                }
+                dataGridView2.ClearSelection();
+            }
+            foreach (DataGridViewRow row in dataGridView3.Rows)
+            {
+                {
+                    if (row.Cells[0].Value is int value)
+                    {
+                        if (value == MaxValue)
+                        {
+                            row.Cells[0].Style.BackColor = Color.Red;
+                        }
+                        else if (value == MinValue)
+                        {
+                            row.Cells[0].Style.BackColor = Color.Green;
+                        }
+                    }
+
+                }
+                dataGridView3.ClearSelection();
+            }
         }
     }
 }

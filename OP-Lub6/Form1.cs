@@ -36,5 +36,11 @@ namespace OP_Lub6
             ArrayForm array = new ArrayForm();
             array.ShowDialog();
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            GameForm game = new GameForm();
+            game.ShowDialog();
+        }
     }
 }
