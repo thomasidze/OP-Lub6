@@ -33,12 +33,17 @@
             label1 = new Label();
             label2 = new Label();
             button2 = new Button();
+            textBox1 = new TextBox();
+            label3 = new Label();
+            button3 = new Button();
+            label4 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // button1
             // 
-            button1.Location = new Point(694, 399);
+            button1.Enabled = false;
+            button1.Location = new Point(545, 236);
             button1.Name = "button1";
             button1.Size = new Size(94, 39);
             button1.TabIndex = 0;
@@ -49,19 +54,19 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(12, 37);
+            dataGridView1.Location = new Point(300, 40);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(314, 141);
+            dataGridView1.Size = new Size(339, 141);
             dataGridView1.TabIndex = 1;
             dataGridView1.Visible = false;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(12, 413);
+            label1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(12, 260);
             label1.Name = "label1";
-            label1.Size = new Size(519, 25);
+            label1.Size = new Size(414, 20);
             label1.TabIndex = 2;
             label1.Text = "Введите все числа в ячейки и нажмите \"Проверить ответ\"";
             label1.Visible = false;
@@ -71,7 +76,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(12, 9);
+            label2.Location = new Point(448, 9);
             label2.Name = "label2";
             label2.Size = new Size(191, 25);
             label2.TabIndex = 3;
@@ -79,7 +84,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(694, 350);
+            button2.Location = new Point(545, 187);
             button2.Name = "button2";
             button2.Size = new Size(94, 43);
             button2.TabIndex = 4;
@@ -88,11 +93,56 @@
             button2.Visible = false;
             button2.Click += button2_Click;
             // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(12, 40);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(78, 23);
+            textBox1.TabIndex = 5;
+            textBox1.TextChanged += textBox1_TextChanged;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.Location = new Point(12, 9);
+            label3.Name = "label3";
+            label3.Size = new Size(266, 25);
+            label3.TabIndex = 6;
+            label3.Text = "Введите количество попыток";
+            label3.Click += label3_Click;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(15, 69);
+            button3.Name = "button3";
+            button3.Size = new Size(75, 31);
+            button3.TabIndex = 7;
+            button3.Text = "Ввод";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label4.Location = new Point(12, 235);
+            label4.Name = "label4";
+            label4.Size = new Size(63, 25);
+            label4.TabIndex = 8;
+            label4.Text = "label4";
+            label4.Visible = false;
+            label4.Click += label4_Click;
+            // 
             // GameForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(657, 289);
+            Controls.Add(label4);
+            Controls.Add(button3);
+            Controls.Add(label3);
+            Controls.Add(textBox1);
             Controls.Add(button2);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -112,5 +162,9 @@
         private Label label1;
         private Label label2;
         private Button button2;
+        private TextBox textBox1;
+        private Label label3;
+        private Button button3;
+        private Label label4;
     }
 }
