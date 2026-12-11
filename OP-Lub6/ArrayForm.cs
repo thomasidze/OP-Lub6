@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OP_Lub6
 {
@@ -51,16 +52,6 @@ namespace OP_Lub6
             {
                 mass[i] = rnd.Next(-100, 100);
             }
-            mass2 = ArrayWork.copyarr(mass);
-            mass3 = ArrayWork.copyarr(mass);
-            Stopwatch atimer = Stopwatch.StartNew();
-            ArrayWork.inpsort(mass2);
-            atimer.Stop();
-            inptimer = atimer.Elapsed.TotalMilliseconds;
-            Stopwatch btimer = Stopwatch.StartNew();
-            ArrayWork.shellsort(mass3);
-            btimer.Stop();
-            shelltimer = btimer.Elapsed.TotalMilliseconds;
             FillGrid(dataGridView1, "Исходный массив", mass);
             button4.Enabled = true;
             button7.Enabled = true;
@@ -85,16 +76,6 @@ namespace OP_Lub6
                 {
                     mass[i] = rnd.Next(-1000, 1000);
                 }
-                mass2 = ArrayWork.copyarr(mass);
-                mass3 = ArrayWork.copyarr(mass);
-                Stopwatch atimer = Stopwatch.StartNew();
-                ArrayWork.inpsort(mass2);
-                atimer.Stop();
-                double inptimer = atimer.Elapsed.TotalMilliseconds;
-                Stopwatch btimer = Stopwatch.StartNew();
-                ArrayWork.shellsort(mass3);
-                btimer.Stop();
-                shelltimer = btimer.Elapsed.TotalMilliseconds;
                 FillGrid(dataGridView1, "Исходный массив", mass);
                 button4.Enabled = true;
                 button7.Enabled = true;
@@ -130,6 +111,11 @@ namespace OP_Lub6
 
         private void button5_Click(object sender, EventArgs e)
         {
+            mass3 = ArrayWork.copyarr(mass);
+            Stopwatch btimer = Stopwatch.StartNew();
+            ArrayWork.shellsort(mass3);
+            btimer.Stop();
+            shelltimer = btimer.Elapsed.TotalMilliseconds;
             if (mass3 != null)
             {
                 FillGrid(dataGridView3, "Сортировка Шелла", mass3);
@@ -146,6 +132,11 @@ namespace OP_Lub6
 
         private void button6_Click(object sender, EventArgs e)
         {
+            mass2 = ArrayWork.copyarr(mass);
+            Stopwatch atimer = Stopwatch.StartNew();
+            ArrayWork.inpsort(mass2);
+            atimer.Stop();
+            inptimer = atimer.Elapsed.TotalMilliseconds;
             if (mass2 != null)
             {
                 FillGrid(dataGridView2, "Сортировка вставками", mass2);
@@ -262,6 +253,21 @@ namespace OP_Lub6
                 }
                 dataGridView3.ClearSelection();
             }
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            for (int i = 0; i < mass.Length; i++)
+            {
+                var cellValue = dataGridView1.Rows[i].Cells[0].Value;
+                int.TryParse(cellValue?.ToString(), out mass[i]);
+            }
+            FillGrid(dataGridView1, "Исходный массив", mass);
+        }
+
+        private void dataGridView3_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

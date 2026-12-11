@@ -37,6 +37,7 @@
             label3 = new Label();
             button3 = new Button();
             label4 = new Label();
+            button4 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -134,11 +135,23 @@
             label4.Visible = false;
             label4.Click += label4_Click;
             // 
+            // button4
+            // 
+            button4.Location = new Point(448, 189);
+            button4.Name = "button4";
+            button4.Size = new Size(91, 39);
+            button4.TabIndex = 9;
+            button4.Text = "Очистить поле";
+            button4.UseVisualStyleBackColor = true;
+            button4.Visible = false;
+            button4.Click += button4_Click;
+            // 
             // GameForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(657, 289);
+            Controls.Add(button4);
             Controls.Add(label4);
             Controls.Add(button3);
             Controls.Add(label3);
@@ -166,5 +179,6 @@
         private Label label3;
         private Button button3;
         private Label label4;
+        private Button button4;
     }
 }

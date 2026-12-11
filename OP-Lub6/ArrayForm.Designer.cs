@@ -47,6 +47,7 @@
             label5 = new Label();
             label8 = new Label();
             label9 = new Label();
+            button9 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
@@ -137,6 +138,7 @@
             dataGridView3.Name = "dataGridView3";
             dataGridView3.Size = new Size(127, 370);
             dataGridView3.TabIndex = 8;
+            dataGridView3.CellContentClick += dataGridView3_CellContentClick;
             // 
             // button5
             // 
@@ -250,9 +252,20 @@
             label9.Text = "label9";
             label9.Visible = false;
             // 
+            // button9
+            // 
+            button9.Location = new Point(688, 355);
+            button9.Name = "button9";
+            button9.Size = new Size(121, 42);
+            button9.TabIndex = 21;
+            button9.Text = "Зафиксировать изменения из 1 столбца";
+            button9.UseVisualStyleBackColor = true;
+            button9.Click += button9_Click;
+            // 
             // ArrayForm
             // 
             ClientSize = new Size(821, 422);
+            Controls.Add(button9);
             Controls.Add(label9);
             Controls.Add(label8);
             Controls.Add(label5);
@@ -304,5 +317,6 @@
         private Label label6;
         private Label label8;
         private Label label9;
+        private Button button9;
     }
 }

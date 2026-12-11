@@ -39,6 +39,7 @@ namespace OP_Lub6
         {
             label4.Text = $"Осталось попыток: {attemps - makedatt}";
             label4.Visible = true;
+            button4.Visible = true;
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 for (int j = 0; j < matrix.GetLength(1); j++)
@@ -105,6 +106,7 @@ namespace OP_Lub6
                         MessageBox.Show("Магический квадрат собран. Вы победили!", "Победа");
                         button1.Enabled = true;
                         makedatt = 0;
+                        button4.Visible = false;
                     }
                     else
                     {
@@ -123,6 +125,7 @@ namespace OP_Lub6
                 MessageBox.Show("Колличество попыток закончилось", "Ошибка");
                 button2.Enabled = false;
                 button1.Enabled = true;
+                button4.Visible = false;
                 makedatt = 0;
             }
             label4.Text = $"Осталось попыток: {attemps - makedatt}";
@@ -154,6 +157,18 @@ namespace OP_Lub6
         private void label4_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            for (int i = 0; i < matrix.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrix.GetLength(1); j++)
+                {
+                    dataGridView1.Rows[i].Cells[j].Value = 0;
+                }
+
+            }
         }
     }
 }
