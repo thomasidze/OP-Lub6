@@ -11,11 +11,12 @@ namespace OP_Lub6
 
     public partial class FuncForm : Form
     {
-        private int attleft;
+        private int attleft = 5;
         private double correctans;
         private bool isGame = false;
-        private double a1;
-        private double a2;
+        private double a1 = 90;
+        private double a2 = 90;
+        private double userAnswer;
 
 
 
@@ -51,29 +52,9 @@ namespace OP_Lub6
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(textBox1.Text, out attleft) || attleft <= 0)
-            {
-                MessageBox.Show("Введите корректное число попыток (больше 0)!", "Ошибка");
-                return;
-            }
-            if (!double.TryParse(textBox2.Text, out a1))
-            {
-                MessageBox.Show("Ошибка ввода значения альфа!", "Ошибка!");
-                return;
-            }
-            else
-            {
-                double.TryParse(textBox2.Text, out a1);
-            }
-            if (!double.TryParse(textBox3.Text, out a2))
-            {
-                MessageBox.Show("Ошибка ввода значения бета!", "Ошибка!");
-                return;
-            }
-            else
-            {
-                double.TryParse(textBox2.Text, out a2);
-            }
+            Inputs.InputInt(textBox1, attleft, 1, 10, 5);
+            Inputs.InputDbl(textBox2, a1, -999, 999, 90);
+            Inputs.InputDbl(textBox3, a2, -999, 999, 90);
             label5.Text = $"Осталось попыток: {attleft}";
             label7.Text = $"Вычислите значение функции при a = {a1}, b = {a2}";
             textBox4.Visible = true;
@@ -96,16 +77,13 @@ namespace OP_Lub6
 
         private void button2_Click(object sender, EventArgs e)
         {
+            
             if (!isGame)
             {
                 MessageBox.Show("Сначала нажмите «Начать игру»!", "Внимание");
                 return;
             }
-            if (!double.TryParse(textBox4.Text, out double userAnswer))
-            {
-                MessageBox.Show("Введите число! Дробную часть отделяйте запятой.", "Ошибка ввода");
-                return;
-            }
+            Inputs.InputDbl(textBox4, userAnswer, -999, 999, 3000);
             if (Math.Abs(correctans - userAnswer) < 0.01)
             {
                 MessageBox.Show("Поздравляем! Вы угадали правильный ответ!", "Победа");

@@ -27,13 +27,18 @@ namespace OP_Lub6
         {
             int[] mass = arrinit(n);
         }
+        static public int[] array(int n)
+        {
+            int[] mass = arrinit(n);
+            return mass;
+        }
 
         /// <summary>
         /// Создаёт массив заданной длины и заполняет его случайными числами от -100 до 100.
         /// </summary>
         /// <param name="arrlen">Длина массива.</param>
         /// <returns>Заполненный массив.</returns>
-        private int[] arrinit(int arrlen)
+        static private int[] arrinit(int arrlen)
         {
             int[] mass = new int[arrlen];
             Random rnd = new Random();
@@ -43,6 +48,8 @@ namespace OP_Lub6
             }
             return mass;
         }
+
+
 
         static public int maxinarr(int[] mass)
         {

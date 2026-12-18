@@ -12,7 +12,7 @@ namespace OP_Lub6
 {
     public partial class ArrayForm : Form
     {
-        private int ArrayLen;
+        private int ArrayLen = 10;
         private int MaxValue;
         private int MinValue;
         private bool shellbutton = false;
@@ -45,13 +45,7 @@ namespace OP_Lub6
         {
             button2.Enabled = false;
             button3.Enabled = false;
-            ArrayLen = 10;
-            mass = new int[ArrayLen];
-            Random rnd = new Random();
-            for (int i = 0; i < ArrayLen; i++)
-            {
-                mass[i] = rnd.Next(-100, 100);
-            }
+            mass = ArrayWork.array(ArrayLen);
             FillGrid(dataGridView1, "Исходный массив", mass);
             button4.Enabled = true;
             button7.Enabled = true;
@@ -61,28 +55,16 @@ namespace OP_Lub6
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(textBox2.Text, out ArrayLen) || ArrayLen <= 0)
-            {
-                MessageBox.Show("Ошибка ввода значения!", "Ошибка!");
-                return;
-            }
-            else
-            {
-                button2.Enabled = false;
-                button3.Enabled = false;
-                mass = new int[ArrayLen];
-                Random rnd = new Random();
-                for (int i = 0; i < ArrayLen; i++)
-                {
-                    mass[i] = rnd.Next(-1000, 1000);
-                }
-                FillGrid(dataGridView1, "Исходный массив", mass);
-                button4.Enabled = true;
-                button7.Enabled = true;
-                button8.Enabled = true;
-                button1.Enabled = true;
-
-            }
+            Inputs.InputInt(textBox2, ArrayLen, 1, 999,10);
+            button2.Enabled = false;
+            button3.Enabled = false;
+            mass = ArrayWork.array(ArrayLen);
+            Random rnd = new Random();
+            FillGrid(dataGridView1, "Исходный массив", mass);
+            button4.Enabled = true;
+            button7.Enabled = true;
+            button8.Enabled = true;
+            button1.Enabled = true;
         }
         private void FillGrid(DataGridView grid, string header, int[] array)
         {

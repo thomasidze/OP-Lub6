@@ -40,35 +40,13 @@ namespace OP_Lub6
             label4.Text = $"Осталось попыток: {attemps - makedatt}";
             label4.Visible = true;
             button4.Visible = true;
-            for (int i = 0; i < matrix.GetLength(0); i++)
-            {
-                for (int j = 0; j < matrix.GetLength(1); j++)
-                {
-                    matrix[i, j] = 0;
-                }
-
-            }
             button1.Enabled = false;
             button2.Enabled = true;
             dataGridView1.Visible = true;
             dataGridView1.Columns.Clear();
             dataGridView1.Rows.Clear();
             dataGridView1.AllowUserToAddRows = false;
-
-
-            for (int j = 0; j < matrix.GetLength(1); j++)
-            {
-                dataGridView1.Columns.Add($"col{j}", $"Столбец {j + 1}");
-            }
-            dataGridView1.Rows.Add(matrix.GetLength(0));
-            for (int i = 0; i < matrix.GetLength(0); i++)
-            {
-                for (int j = 0; j < matrix.GetLength(1); j++)
-                {
-                    dataGridView1.Rows[i].Cells[j].Value = matrix[i, j];
-                }
-
-            }
+            MagicSquare.Show(matrix, dataGridView1); //
             label1.Visible = true;
             button2.Visible = true;
         }
@@ -92,6 +70,7 @@ namespace OP_Lub6
                         }
                         else
                         {
+                            MessageBox.Show($"В строке {i+1}, столбце {j+1} ошибка ввода, попытка вычтена", "Ошибка");
                             matrix[i, j] = 0;
                         }
                     }
@@ -143,9 +122,14 @@ namespace OP_Lub6
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (!ushort.TryParse(textBox1.Text, out attemps) || attemps <= 0)
+            if (!ushort.TryParse(textBox1.Text, out attemps))
             {
-                MessageBox.Show("Ошибка ввода значения!", "Ошибка!");
+                MessageBox.Show("Вы ввели не число!", "Ошибка!");
+                return;
+            }
+            else if (attemps <= 0)
+            {
+                MessageBox.Show("Число отрицательное или равно нулю", "Ошибка!");
                 return;
             }
             else
@@ -161,14 +145,7 @@ namespace OP_Lub6
 
         private void button4_Click(object sender, EventArgs e)
         {
-            for (int i = 0; i < matrix.GetLength(0); i++)
-            {
-                for (int j = 0; j < matrix.GetLength(1); j++)
-                {
-                    dataGridView1.Rows[i].Cells[j].Value = 0;
-                }
-
-            }
+            MagicSquare.ClearField(matrix, dataGridView1);
         }
     }
 }
