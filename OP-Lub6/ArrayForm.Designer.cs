@@ -47,7 +47,6 @@
             label5 = new Label();
             label8 = new Label();
             label9 = new Label();
-            button9 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
@@ -107,6 +106,7 @@
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(152, 27);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
             dataGridView1.Size = new Size(127, 370);
             dataGridView1.TabIndex = 5;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
@@ -127,6 +127,7 @@
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView2.Location = new Point(300, 27);
             dataGridView2.Name = "dataGridView2";
+            dataGridView2.ReadOnly = true;
             dataGridView2.Size = new Size(127, 370);
             dataGridView2.TabIndex = 7;
             dataGridView2.CellContentClick += dataGridView2_CellContentClick;
@@ -136,6 +137,7 @@
             dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView3.Location = new Point(452, 27);
             dataGridView3.Name = "dataGridView3";
+            dataGridView3.ReadOnly = true;
             dataGridView3.Size = new Size(127, 370);
             dataGridView3.TabIndex = 8;
             dataGridView3.CellContentClick += dataGridView3_CellContentClick;
@@ -252,20 +254,9 @@
             label9.Text = "label9";
             label9.Visible = false;
             // 
-            // button9
-            // 
-            button9.Location = new Point(688, 355);
-            button9.Name = "button9";
-            button9.Size = new Size(121, 42);
-            button9.TabIndex = 21;
-            button9.Text = "Зафиксировать изменения из 1 столбца";
-            button9.UseVisualStyleBackColor = true;
-            button9.Click += button9_Click;
-            // 
             // ArrayForm
             // 
             ClientSize = new Size(821, 422);
-            Controls.Add(button9);
             Controls.Add(label9);
             Controls.Add(label8);
             Controls.Add(label5);
@@ -317,6 +308,5 @@
         private Label label6;
         private Label label8;
         private Label label9;
-        private Button button9;
     }
 }

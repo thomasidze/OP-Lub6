@@ -12,24 +12,14 @@ namespace OP_Lub6
 {
     public partial class ArrayForm : Form
     {
-        private int ArrayLen = 10;
-        private int MaxValue;
-        private int MinValue;
-        private bool shellbutton = false;
-
-        private double AverageValue;
-        private int[] mass;
-        private int[] mass2;
-        private int[] mass3;
-        private double shelltimer;
-        private double inptimer;
-
-
+        private int ArrayLen;
 
         public ArrayForm()
         {
             InitializeComponent();
         }
+
+        ArrayWork test = new ArrayWork();
 
         private void label2_Click(object sender, EventArgs e)
         {
@@ -43,10 +33,11 @@ namespace OP_Lub6
 
         private void button3_Click(object sender, EventArgs e)
         {
+            test.Create(10);
+            test.arr(test.Mass);
             button2.Enabled = false;
             button3.Enabled = false;
-            mass = ArrayWork.array(ArrayLen);
-            FillGrid(dataGridView1, "Исходный массив", mass);
+            FillGrid(dataGridView1, "Исходный массив", test.Mass);
             button4.Enabled = true;
             button7.Enabled = true;
             button8.Enabled = true;
@@ -55,16 +46,23 @@ namespace OP_Lub6
 
         private void button2_Click(object sender, EventArgs e)
         {
-            Inputs.InputInt(textBox2, ArrayLen, 1, 999,10);
-            button2.Enabled = false;
-            button3.Enabled = false;
-            mass = ArrayWork.array(ArrayLen);
-            Random rnd = new Random();
-            FillGrid(dataGridView1, "Исходный массив", mass);
-            button4.Enabled = true;
-            button7.Enabled = true;
-            button8.Enabled = true;
-            button1.Enabled = true;
+            if (Inputs.InputInt(textBox2.Text, out ArrayLen, 1, 999)){
+                test.Create(ArrayLen);
+                test.arr(test.Mass);
+                button2.Enabled = false;
+                button3.Enabled = false;
+                FillGrid(dataGridView1, "Исходный массив", test.Mass);
+                button4.Enabled = true;
+                button7.Enabled = true;
+                button8.Enabled = true;
+                button1.Enabled = true;
+            }
+            else
+            {
+                MessageBox.Show(Inputs.Message, "Ошибка");
+                return;
+            }
+
         }
         private void FillGrid(DataGridView grid, string header, int[] array)
         {
@@ -93,15 +91,10 @@ namespace OP_Lub6
 
         private void button5_Click(object sender, EventArgs e)
         {
-            mass3 = ArrayWork.copyarr(mass);
-            Stopwatch btimer = Stopwatch.StartNew();
-            ArrayWork.shellsort(mass3);
-            btimer.Stop();
-            shelltimer = btimer.Elapsed.TotalMilliseconds;
-            if (mass3 != null)
+            if (test.ShellMass != null)
             {
-                FillGrid(dataGridView3, "Сортировка Шелла", mass3);
-                label9.Text = $"Время: {shelltimer} мс.";
+                FillGrid(dataGridView3, "Сортировка Шелла", test.ShellMass);
+                label9.Text = $"Время: {test.ShellTime} мс.";
                 label9.Visible = true;
 
             }
@@ -114,25 +107,19 @@ namespace OP_Lub6
 
         private void button6_Click(object sender, EventArgs e)
         {
-            mass2 = ArrayWork.copyarr(mass);
-            Stopwatch atimer = Stopwatch.StartNew();
-            ArrayWork.inpsort(mass2);
-            atimer.Stop();
-            inptimer = atimer.Elapsed.TotalMilliseconds;
-            if (mass2 != null)
+            if (test.InpMass != null)
             {
-                FillGrid(dataGridView2, "Сортировка вставками", mass2);
-                label8.Text = $"Время: {inptimer} мс.";
+                FillGrid(dataGridView2, "Сортировка вставками", test.InpMass);
+                label8.Text = $"Время: {test.InpTime} мс.";
                 label8.Visible = true;
             }
         }
 
         private void button7_Click(object sender, EventArgs e)
         {
-            if (mass != null)
+            if (test.Mass != null)
             {
-                MaxValue = ArrayWork.maxinarr(mass);
-                label3.Text = $"Максимальный элемент = {MaxValue}";
+                label3.Text = $"Максимальный элемент = {test.Max}";
                 label3.Visible = true;
             }
         }
@@ -154,20 +141,18 @@ namespace OP_Lub6
 
         private void button8_Click(object sender, EventArgs e)
         {
-            if (mass != null)
+            if (test.Mass != null)
             {
-                MinValue = ArrayWork.mininarr(mass);
-                label4.Text = $"Минимальный элемент = {MinValue}";
+                label4.Text = $"Минимальный элемент = {test.Min}";
                 label4.Visible = true;
             }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (mass != null)
+            if (test.Mass != null)
             {
-                AverageValue = ArrayWork.avginarr(mass);
-                label5.Text = $"Среднее арифм. = {AverageValue}";
+                label5.Text = $"Среднее арифм. = {test.Avg}";
                 label5.Visible = true;
             }
         }
@@ -179,18 +164,16 @@ namespace OP_Lub6
 
         private void button4_Click_1(object sender, EventArgs e)
         {
-            MinValue = ArrayWork.mininarr(mass);
-            MaxValue = ArrayWork.maxinarr(mass);
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
                 {
                     if (row.Cells[0].Value is int value)
                     {
-                        if (value == MaxValue)
+                        if (value == test.Max)
                         {
                             row.Cells[0].Style.BackColor = Color.Red;
                         }
-                        else if (value == MinValue)
+                        else if (value == test.Min)
                         {
                             row.Cells[0].Style.BackColor = Color.Green;
                         }
@@ -204,11 +187,11 @@ namespace OP_Lub6
                 {
                     if (row.Cells[0].Value is int value)
                     {
-                        if (value == MaxValue)
+                        if (value == test.Max)
                         {
                             row.Cells[0].Style.BackColor = Color.Red;
                         }
-                        else if (value == MinValue)
+                        else if (value == test.Min)
                         {
                             row.Cells[0].Style.BackColor = Color.Green;
                         }
@@ -222,11 +205,11 @@ namespace OP_Lub6
                 {
                     if (row.Cells[0].Value is int value)
                     {
-                        if (value == MaxValue)
+                        if (value == test.Max)
                         {
                             row.Cells[0].Style.BackColor = Color.Red;
                         }
-                        else if (value == MinValue)
+                        else if (value == test.Min)
                         {
                             row.Cells[0].Style.BackColor = Color.Green;
                         }
@@ -235,16 +218,6 @@ namespace OP_Lub6
                 }
                 dataGridView3.ClearSelection();
             }
-        }
-
-        private void button9_Click(object sender, EventArgs e)
-        {
-            for (int i = 0; i < mass.Length; i++)
-            {
-                var cellValue = dataGridView1.Rows[i].Cells[0].Value;
-                int.TryParse(cellValue?.ToString(), out mass[i]);
-            }
-            FillGrid(dataGridView1, "Исходный массив", mass);
         }
 
         private void dataGridView3_CellContentClick(object sender, DataGridViewCellEventArgs e)

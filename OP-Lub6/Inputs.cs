@@ -6,42 +6,47 @@ namespace OP_Lub6
 {
     static class Inputs
     {
-        static public void InputInt(TextBox from, int to, int min, int max, int standart)
+
+        private static string msg = "";
+        public static string Message { get { return msg;} }
+        static public bool InputInt(string from, out int to, int min, int max)
         {
-            if (!int.TryParse(from.Text, out to))
+            if (!int.TryParse(from, out to))
             {
-                MessageBox.Show($"Вы ввели не число! Будет присвоено стандартное значение {standart}", "Ошибка!");
-                return;
+                msg = "Вы ввели не число!";
+                return false;
             }
             else if (to < min)
             {
-                MessageBox.Show($"Число меньше {min}. Будет присвоено стандартное значение {standart}", "Ошибка!");
-                return;
+                msg = $"Число меньше {min}";
+                return false;
             }
             else if (to > max)
             {
-                MessageBox.Show($"Число больше {max}. Будет присвоено стандартное значение {standart}", "Ошибка!");
-                return;
+                msg = $"Число больше {max}";
+                return false;
             }
+            return true;
         }
 
-        static public void InputDbl(TextBox from, double to, double min, double max, double standart)
+        static public bool InputDbl(string from, out double to, double min, double max)
         {
-            if (!double.TryParse(from.Text, out to))
+            if (!double.TryParse(from, out to))
             {
-                MessageBox.Show($"Вы ввели не число! Будет присвоено стандартное значение {standart}", "Ошибка!");
-                return;
+                msg = "Вы ввели не число!";
+                return false;
             }
             else if (to < min)
             {
-                MessageBox.Show($"Число меньше {min}. Будет присвоено стандартное значение {standart}", "Ошибка!");
-                return;
+                msg = $"Число меньше {min}";
+                return false;
             }
             else if (to > max)
             {
-                MessageBox.Show($"Число больше {max}. Будет присвоено стандартное значение {standart}", "Ошибка!");
-                return;
+                msg = $"Число больше {max}";
+                return false;
             }
+            return true;
         }
     }
 }

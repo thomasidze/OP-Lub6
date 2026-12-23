@@ -10,27 +10,53 @@ namespace OP_Lub6
     /// </summary>
     public class ArrayWork
     {
-        /// <summary>
-        /// Конструктор без параметров: создаёт массив из 10 элементов.
-        /// </summary>
-        public ArrayWork()
+        private double shelltime;
+        public double ShellTime
         {
-            int n = 10;
-            int[] mass = arrinit(n);
+            get { return shelltime; }
+        }
+        private double inptime;
+        public double InpTime
+        {
+            get { return inptime; }
         }
 
-        /// <summary>
-        /// Конструктор с параметрами: создаёт массив из заданного числа элементов.
-        /// </summary>
-        /// <param name="n">Количество элементов, введённое пользователем.</param>
-        public ArrayWork(int n)
+        private int max;
+        public int Max
         {
-            int[] mass = arrinit(n);
+            get { return max; }
         }
-        static public int[] array(int n)
+        private int min;
+        public int Min
         {
-            int[] mass = arrinit(n);
-            return mass;
+            get { return min; }
+        }
+        private double avg;
+        public double Avg
+        {
+            get { return avg; }
+        }
+        private int[] mass;
+        public int[] Mass
+        {
+            get {  return mass; }
+        }
+
+        private int[] inpmass;
+        public int[] InpMass
+        {
+            get { return inpmass; }
+        }
+        private int[] shellmass;
+        public int[] ShellMass
+        {
+            get { return shellmass; }
+        }
+
+
+        public void Create(int len)
+        {
+            mass = arrinit(len);
         }
 
         /// <summary>
@@ -38,7 +64,7 @@ namespace OP_Lub6
         /// </summary>
         /// <param name="arrlen">Длина массива.</param>
         /// <returns>Заполненный массив.</returns>
-        static private int[] arrinit(int arrlen)
+        private int[] arrinit(int arrlen)
         {
             int[] mass = new int[arrlen];
             Random rnd = new Random();
@@ -51,7 +77,7 @@ namespace OP_Lub6
 
 
 
-        static public int maxinarr(int[] mass)
+        private int maxinarr(int[] mass)
         {
             int maxvalue = mass[0];
             for (int i = 0; i < mass.Length; i++)
@@ -64,7 +90,7 @@ namespace OP_Lub6
             return maxvalue;
         }
 
-        static public int mininarr(int[] mass)
+        private int mininarr(int[] mass)
         {
             int minvalue = mass[0];
             for (int i = 0; i < mass.Length; i++)
@@ -77,7 +103,7 @@ namespace OP_Lub6
             return minvalue;
         }
 
-        static public double avginarr(int[] mass)
+        private double avginarr(int[] mass)
         {
             double avg = 0;
             int sum = 0;
@@ -94,7 +120,7 @@ namespace OP_Lub6
         /// </summary>
         /// <param name="mass">Исходный массив.</param>
         /// <returns>Копия массива.</returns>
-        static public int[] copyarr(int[] mass)
+        private int[] copyarr(int[] mass)
         {
             int[] copyarr = new int[mass.Length];
             for (int i = 0; i < mass.Length; i++)
@@ -108,7 +134,7 @@ namespace OP_Lub6
         /// Сортирует массив методом Шелла.
         /// </summary>
         /// <param name="arr">Массив для сортировки.</param>
-        static public void shellsort(int[] arr)
+        private void shellsort(int[] arr)
         {
             int n = arr.Length;
             for (int gap = n / 2; gap > 0; gap = gap / 2)
@@ -130,7 +156,7 @@ namespace OP_Lub6
         /// Сортирует массив методом вставок.
         /// </summary>
         /// <param name="arr">Массив для сортировки.</param>
-        static public void inpsort(int[] arr)
+        private void inpsort(int[] arr)
         {
             int n = arr.Length;
             for (int i = 1; i < n; i++)
@@ -146,19 +172,21 @@ namespace OP_Lub6
             }
         }
 
-        /// <summary>
-        /// Сортирует копии массива обоими методами, замеряет время и выводит результаты.
-        /// </summary>
         public void arr(int[] mass)
         {
-            int[] copymass1 = copyarr(mass);
-            int[] copymass2 = copyarr(mass);
+            shellmass = copyarr(mass);
+            inpmass = copyarr(mass);
             Stopwatch shelltimer = Stopwatch.StartNew();
-            shellsort(copymass1);
+            shellsort(shellmass);
             shelltimer.Stop();
+            shelltime = shelltimer.Elapsed.TotalMilliseconds;
             Stopwatch inptimer = Stopwatch.StartNew();
-            inpsort(copymass2);
+            inpsort(inpmass);
             inptimer.Stop();
+            inptime = inptimer.Elapsed.TotalMilliseconds;
+            max = maxinarr(mass);
+            min = mininarr(mass);
+            avg = avginarr(mass);
         }
 
         internal static class Program

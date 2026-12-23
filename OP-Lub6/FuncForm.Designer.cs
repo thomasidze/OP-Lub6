@@ -40,6 +40,9 @@
             label7 = new Label();
             textBox4 = new TextBox();
             button2 = new Button();
+            button3 = new Button();
+            button4 = new Button();
+            button5 = new Button();
             SuspendLayout();
             // 
             // label1
@@ -107,6 +110,7 @@
             // 
             // button1
             // 
+            button1.Enabled = false;
             button1.Location = new Point(325, 353);
             button1.Name = "button1";
             button1.Size = new Size(121, 45);
@@ -118,7 +122,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(12, 383);
+            label5.Location = new Point(10, 13);
             label5.Name = "label5";
             label5.Size = new Size(0, 15);
             label5.TabIndex = 8;
@@ -153,11 +157,46 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
+            // button3
+            // 
+            button3.Enabled = false;
+            button3.Location = new Point(100, 353);
+            button3.Name = "button3";
+            button3.Size = new Size(88, 50);
+            button3.TabIndex = 12;
+            button3.Text = "Ввести альфа";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // button4
+            // 
+            button4.Enabled = false;
+            button4.Location = new Point(190, 353);
+            button4.Name = "button4";
+            button4.Size = new Size(88, 50);
+            button4.TabIndex = 13;
+            button4.Text = "Ввести бета";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
+            // 
+            // button5
+            // 
+            button5.Location = new Point(10, 353);
+            button5.Name = "button5";
+            button5.Size = new Size(88, 50);
+            button5.TabIndex = 14;
+            button5.Text = "Ввести попытки";
+            button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
+            // 
             // FuncForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(458, 410);
+            Controls.Add(button5);
+            Controls.Add(button4);
+            Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(textBox4);
             Controls.Add(label7);
@@ -172,6 +211,7 @@
             Controls.Add(label1);
             Name = "FuncForm";
             Text = "Игра по отгадыванию ответа значения функции";
+            Load += FuncForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -190,5 +230,8 @@
         private Label label7;
         private TextBox textBox4;
         private Button button2;
+        private Button button3;
+        private Button button4;
+        private Button button5;
     }
 }
