@@ -13,40 +13,39 @@ namespace OP_Lub6
 {
     public partial class GameForm : Form
     {
-        /// <summary>
-        /// Обозначение пустой клетки при выводе поля.
-        /// </summary>
-        private const string emptysymbol = ". ";
-        /// <summary>
-        /// Колличество попыток
-        /// </summary>
-        private ushort attemps;
-        /// <summary>
-        /// Значение пустой клетки в массиве поля.
-        /// </summary>
-        private const int empty = 0;
-        /// <summary>
-        /// Сделанные попытки
-        /// </summary>
-        private ushort makedatt = 0;
-        private int[,] matrix = MagicSquare.fieldinit();
         public GameForm()
         {
             InitializeComponent();
         }
+        MagicSquare test = new MagicSquare();
+        private void Show(int[,] matrix, DataGridView field)
+        {
+            dataGridView1.Columns.Clear();
+            dataGridView1.Rows.Clear();
+            dataGridView1.AllowUserToAddRows = false;
+            for (int j = 0; j < 3; j++)
+            {
+                field.Columns.Add($"col{j}", $"Столбец {j + 1}");
+            }
+            field.Rows.Add(matrix.GetLength(0));
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < matrix.GetLength(1); j++)
+                {
+                    field.Rows[i].Cells[j].Value = matrix[i, j];
+                }
+
+            }
+        }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            label4.Text = $"Осталось попыток: {attemps - makedatt}";
-            label4.Visible = true;
+            test.Field = test.fieldinit(test.Size);
             button4.Visible = true;
             button1.Enabled = false;
             button2.Enabled = true;
             dataGridView1.Visible = true;
-            dataGridView1.Columns.Clear();
-            dataGridView1.Rows.Clear();
-            dataGridView1.AllowUserToAddRows = false;
-            MagicSquare.Show(matrix, dataGridView1); //
+            Show(test.Field, dataGridView1);
             label1.Visible = true;
             button2.Visible = true;
         }
@@ -57,57 +56,43 @@ namespace OP_Lub6
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (makedatt < attemps)
+            this.Validate();
+            dataGridView1.EndEdit();
+            ushort a = 0;
+            int[,] test1 = MagicSquare.clearmatrix();
+            for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
-                for (int i = 0; i < matrix.GetLength(0); i++)
+                for (int j = 0; j < dataGridView1.Columns.Count; j++)
                 {
-                    for (int j = 0; j < matrix.GetLength(1); j++)
+                    object cellValue = dataGridView1.Rows[i].Cells[j].Value;
+                    string teststring = cellValue?.ToString();
+                    if (Inputs.InputInt(teststring, out test1[i, j], 1, 9))
                     {
-                        var cellValue = dataGridView1.Rows[i].Cells[j].Value;
-                        if (cellValue != null && int.TryParse(cellValue.ToString(), out int number))
-                        {
-                            matrix[i, j] = number;
-                        }
-                        else
-                        {
-                            MessageBox.Show($"В строке {i+1}, столбце {j+1} ошибка ввода, попытка вычтена", "Ошибка");
-                            matrix[i, j] = 0;
-                        }
-                    }
-                }
-                if (MagicSquare.AllUnique(matrix))
-                {
-
-
-                    if (MagicSquare.ismagic(matrix))
-                    {
-                        button2.Enabled = false;
-                        MessageBox.Show("Магический квадрат собран. Вы победили!", "Победа");
-                        button1.Enabled = true;
-                        makedatt = 0;
-                        button4.Visible = false;
+                        a++;
                     }
                     else
                     {
-                        makedatt++;
-                        MessageBox.Show($"Неверно. У вас осталось {attemps - makedatt} попыток", "Ошибка");
+                        MessageBox.Show(Inputs.Message + $". Строка: {i+1}. Столбец: {j+1}", "Ошибка!");
+                        return;
                     }
+                }
+            }
+            if (a == 9)
+            {
+                test.Field = test1;
+                if (test.test())
+                {
+                    button2.Enabled = false;
+                    button1.Enabled = true;
+                    button4.Visible = false;
+                    MessageBox.Show(test.Message, "Победа!");
                 }
                 else
                 {
-                    makedatt++;
-                    MessageBox.Show($"Числа повторяются. У вас осталось {attemps - makedatt} попыток", "Ошибка");
+                    MessageBox.Show(test.Message, "Ошибка");
+                    return;
                 }
             }
-            else
-            {
-                MessageBox.Show("Колличество попыток закончилось", "Ошибка");
-                button2.Enabled = false;
-                button1.Enabled = true;
-                button4.Visible = false;
-                makedatt = 0;
-            }
-            label4.Text = $"Осталось попыток: {attemps - makedatt}";
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -120,32 +105,17 @@ namespace OP_Lub6
 
         }
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            if (!ushort.TryParse(textBox1.Text, out attemps))
-            {
-                MessageBox.Show("Вы ввели не число!", "Ошибка!");
-                return;
-            }
-            else if (attemps <= 0)
-            {
-                MessageBox.Show("Число отрицательное или равно нулю", "Ошибка!");
-                return;
-            }
-            else
-            {
-                button1.Enabled = true;
-            }
-        }
 
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            MagicSquare.ClearField(matrix, dataGridView1);
+            test.ClearField();
+            Show(test.Field, dataGridView1);
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

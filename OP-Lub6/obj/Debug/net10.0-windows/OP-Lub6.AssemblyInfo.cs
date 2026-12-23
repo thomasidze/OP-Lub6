@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OP-Lub6")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+759e4c7be475d17ccc09c5dab0399f8a2a20a309")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0623826505e66ab04803eaf6e40314f4d63b9c65")]
 [assembly: System.Reflection.AssemblyProductAttribute("OP-Lub6")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OP-Lub6")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
