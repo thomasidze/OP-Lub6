@@ -18,26 +18,6 @@ namespace OP_Lub6
             InitializeComponent();
         }
         MagicSquare test = new MagicSquare();
-        private void Show(int[,] matrix, DataGridView field)
-        {
-            dataGridView1.Columns.Clear();
-            dataGridView1.Rows.Clear();
-            dataGridView1.AllowUserToAddRows = false;
-            for (int j = 0; j < 3; j++)
-            {
-                field.Columns.Add($"col{j}", $"Столбец {j + 1}");
-            }
-            field.Rows.Add(matrix.GetLength(0));
-            for (int i = 0; i < 3; i++)
-            {
-                for (int j = 0; j < matrix.GetLength(1); j++)
-                {
-                    field.Rows[i].Cells[j].Value = matrix[i, j];
-                }
-
-            }
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
             test.Field = test.fieldinit(test.Size);
@@ -56,10 +36,9 @@ namespace OP_Lub6
 
         private void button2_Click(object sender, EventArgs e)
         {
-            this.Validate();
             dataGridView1.EndEdit();
             ushort a = 0;
-            int[,] test1 = MagicSquare.clearmatrix();
+            int[,] test1 = new int[3,3];
             for (int i = 0; i < dataGridView1.Rows.Count; i++)
             {
                 for (int j = 0; j < dataGridView1.Columns.Count; j++)
@@ -116,6 +95,25 @@ namespace OP_Lub6
         private void button3_Click(object sender, EventArgs e)
         {
 
+        }
+        private void Show(int[,] matrix, DataGridView field)
+        {
+            dataGridView1.Columns.Clear();
+            dataGridView1.Rows.Clear();
+            dataGridView1.AllowUserToAddRows = false;
+            for (int j = 0; j < 3; j++)
+            {
+                field.Columns.Add($"col{j}", $"Столбец {j + 1}");
+            }
+            field.Rows.Add(matrix.GetLength(0));
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < matrix.GetLength(1); j++)
+                {
+                    field.Rows[i].Cells[j].Value = matrix[i, j];
+                }
+
+            }
         }
     }
 }

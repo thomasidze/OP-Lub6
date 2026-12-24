@@ -33,11 +33,6 @@ namespace OP_Lub6
         }
         private const string emptysymbol = ". ";
         private const int empty = 0;
-        public static int[,] clearmatrix()
-        {
-            int[,] test = new int[size, size];
-            return test;
-        }
         
         public MagicSquare()
         {
